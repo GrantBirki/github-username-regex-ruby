@@ -20,7 +20,8 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    # Keep the required ubuntu-latest check name. Ruby 3.4.2 has no Ubuntu 26.04 build.
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && 'ubuntu-24.04' || matrix.os }}
 
     steps:
       # Recheck Fence support before changing the hosted Ubuntu x64 runner.
